@@ -309,14 +309,6 @@ console.log(Math.max(...numbers));// 30
     let jsonObj = JSON.stringify(object);
     console.log(JSON.parse(jsonObj)); //  o/p -> {name: "deepak", age : 10, }
 
-    var object = {name : "deepak", 
-                 age : 10,
-                 qualifications : "B.E"
-    }
-
-    console.log(JSON.stringify(object)); //o/p-> {"name": " deepak", "age" :10};
-    let jsonObj1 = JSON.stringify(object);
-    console.log(JSON.parse(jsonObj)); //  o/p -> {name: "deepak", age : 10, }
     
 
 //********************************************************************************************************
