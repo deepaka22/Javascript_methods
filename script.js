@@ -312,3 +312,364 @@ console.log(Math.max(...numbers));// 30
     
 
 //********************************************************************************************************
+// 9. Spread operators - spreads the value in an array and object, and we need to have them in [] or {}
+
+// how can we merge two array's
+
+var arraynumbers = [1,2,3,4,5,6];
+var arraynumbers2 = [7,8,9,10];
+
+console.log(arraynumbers, arraynumbers2)//-->[1,2,3,4,5,6],[7,8,9,10]
+console.log(arraynumbers + arraynumbers2); //--> 1,2,3,4,5,67,8,9,10
+console.log(arraynumbers +"," + arraynumbers2); //--> 1,2,3,4,5,6,7,8,9,10 ---> array is been removed as its added with an string. 
+
+
+// method 1 - using push method:
+for(i=0;i<arraynumbers2.length;i++){
+    arraynumbers.push(arraynumbers2[i]);
+}
+console.log(arraynumbers);//-->[1,2,3,4,5,6,7,8,9,10]
+
+// method 2 - using concat method:
+console.log(arraynumbers.concat(arraynumbers2));//-->[1,2,3,4,5,6,7,8,9,10]
+
+//method 3 - spread operators - can be used in arrays & objects.
+
+console.log([...arraynumbers,...arraynumbers2]);// 
+
+var obj1 = {name:"deepak", age:20};
+var obj2 = {year:2018, specialization: "B.E Civil engineering"}
+
+console.log({...obj1,...obj2});
+//********************************************************************************************************
+
+// 11. Concatination method
+
+// - concat method, concatinates both the elements, to which data type is conacting, the second one 
+// will be that data type
+
+var a1 = [1,2,3];
+var a2 = "hello";
+var a3 = 5
+
+console.log(a2.concat(a1,a3));// "hello, 1,2,35"
+console.log(a1.concat(a2,a3));// [1,2,3,"hello",5]
+
+//********************************************************************************************************
+
+// 12. For each method - array method - used in array and returns undefined.
+// - The forEach() method executes a provided function once for each array element.
+// - It has 3 arguments, (currentValue, index, array) - currentValue -> current value of the array,
+// index -> index of the current value, array -> orginal array
+// - ForEach () Methods returns undefined, and its main purporse is, getting access of every element in an array, and 
+//  updating the external variables. 
+
+
+var numbers = ["5", "4", "3", "2", "1", "0"];
+var newnumbers = [];
+
+
+numbers.forEach((ele)=>{
+    newnumbers.push(ele); // arrary elements will be pushed into the new number, like wise it uses for updating external variables
+}) 
+
+
+console.log(newnumbers);  // ["5", "4", "3", "2", "1", "0"];
+
+// ********
+
+var numbers = [1, 2, 3];
+
+var result = numbers.forEach((num) => {
+  console.log( num * 2); // This return value is ignored
+});
+
+console.log(result); // undefined
+
+//********************************************************************************************************
+
+// 13. filter method: 
+    // - creates a new array from the original array elements that have passed a 
+    //   certain condition, leaving out the ones that fail
+//     -Simply put, it filters through an array, choosing the ones that pass the test (which is provided by a 
+//       function).
+    //    - using return inside filter always returns the element which passes the condition only in an array. 
+
+
+var filterArray = [10,20,30,10,15,49,30, 61,82];
+// var  = [];
+
+var filteredArray = filterArray.filter((ele)=>{
+
+    
+    return ele>=18;
+
+})
+
+console.log(filteredArray.sort());// o.p--> [20,30,49,30, 61,82]
+
+
+// What if we wanted to get all the ages between 18 and 60
+
+var filteredArray = filterArray.filter((ele, index)=>{
+
+    if (ele>=18&&ele<=60)
+     console.log(index) ;// returns the indexs of the element. 
+
+})
+
+// console.log(filteredArray) // -> [20,30,49,30]
+
+// challenge  filter through it returning all the days of the month that come after the 15th, and return it in this 
+// format:
+// 22 has an index of 2
+// 30 has an index of 5
+// 23 has an index of 5
+
+var dayOfTheMonth = ["3", "15", "22", "2", "8", "30", "23"];
+
+var filteredMonth = dayOfTheMonth.filter((ele, index)=>{
+
+    if (ele > 15){
+        return (ele + " has an index of " + index )
+    }
+
+})
+
+console.log(filteredMonth);
+
+//********************************************************************************************************
+
+// 14. map method
+//- method iterates over an array, transforms each element of the array,
+// and returns a new array with the transformed values!! This new array is the same size and does not
+// discard any element like filter() method does
+// -same as Foreach() iterating in every array element. and returns the element in an array. however Foreach does not returns anything. 
+// since forEach cannot be stroed in an variable, and it cannot return inside the function like map. 
+// - The forEach() method, on the other hand, cannot be returned. This is why we had to
+// console.log our answers because once the array elements are mutated, it's done. You can see
+// immediately where the use of map() would be a much better tool if you had to do any sort of
+// debugging down the road.
+
+
+
+
+var newnumbers = ["0", "1", "2", "3", "4", "5"];
+
+var numbers = [{ name:"deepak",
+                 marks: ["0", "1", "2", "3", "4", "5"]}];
+
+// Parameters
+// element - the current element being processed in the array
+// index - the array index of the current element
+// arr - the original array object
+
+
+var mappedNumbers = numbers.map((ele)=>{
+    return ele.marks;
+})
+
+console.log(mappedNumbers);
+
+var newnumbersMap = newnumbers.map((ele)=>{
+    return ele*2; //If we were to save our method in a new variable, this variable would be a completely new array with our doubled amounts.
+
+})
+
+console.log(newnumbersMap);
+
+// challenge
+var numbers = ["9", "16", "25", "400", "900"];
+// instead of creating a callback function, pass in the Math.sqrt object method as the parameter
+// (getting the square root of each element) and create a new array called squareRootArray
+
+var squareRootArray = numbers.map((ele)=>{
+    return Math.sqrt(ele);
+})
+
+console.log(squareRootArray); // [3,4,5,20,30]
+
+var squareRootArray = numbers.map(Math.sqrt);
+
+console.log(squareRootArray); // [3,4,5,20,30]
+
+// **********************************************
+
+// Map in array of objects
+
+var people = [
+{firstname : "Jimmy", lastname: "Brown", },
+ {firstname : "Cindy", lastname: "Malcolm",},
+ {firstname : "Timothy", lastname: "Stumps",}
+
+ 
+]
+
+var newpeople = people.map((ele, index)=>{
+    return  index + " : " + ele.firstname + ele.lastname;
+})
+console.log(newpeople); //o/p--> "[0 : Jimmy Brown", "1 : Cindy Malcolm", "2 : Timothy Stumps]
+
+
+var peoplemarks = [
+{firstname : "Jimmy", lastname: "Brown", marks: [10,20,30,40]},
+ {firstname : "Cindy", lastname: "Malcolm",marks: [10,20,30,40]},
+ {firstname : "Timothy", lastname: "Stumps", marks: [10,20,30,40]}
+]
+
+var addingMarks = peoplemarks.map((ele)=>{
+
+    var mark = ele.marks;
+
+// console.log(ele.marks);
+// by consoling the ele.marks we have o/p -> 
+// [10,20,30,40]
+// [10,20,30,40]
+// [10,20,30,40]
+
+// since its in array we can map once again to have the values insude it. 
+
+var updatingMarks = mark.map((ele)=> {
+        return ele*2;
+
+    // if we console this we get 
+    //0
+    // 20
+    // 40
+    // 60
+    // 80
+    // however instead of consoling having this value been returned, map will alway return in an new array, 
+    // so these elements will be 
+    //[20,40,60,80] [20,40,60,80] [20,40,60,80] 
+});
+
+
+return {firstname: ele.firstname, lastname: ele.lastname, marks:updatingMarks};
+
+})
+
+console.log(addingMarks);
+
+
+//********************************************************************************************************
+
+// 15. Reduce method()
+ // - The reduce() method executes a function for each value of the array, from left to right, and
+// reduces the array to a single value. 
+    // Parameters
+// 1. accumulator - accumulates all of the callbacks' returned values (required). value is taken from 0th index of an array/ we can provide the intial value. 
+// 2. element - value of the current element (required)
+// 3. index - index of the current element (optional
+// 4. arr - the original array object (optional)
+
+var numbers = [0, 1, 2, 3, 4, 5, 6];
+
+var accumulated_values = numbers.reduce((acc, element)=>{
+        return acc+element;
+})
+
+console.log(accumulated_values); //o/p-->21
+
+
+var accumulated_values = numbers.reduce((acc, element)=>{
+        return acc+element;
+},8 // initial value - acts as accumulator value and adds with the element
+)
+
+console.log(accumulated_values); //o/p-->29
+
+// *************************
+
+var population = [
+ {
+ state: 'California',
+ pops: 39780000,
+ },
+ {
+ state: 'Virginia',
+ pops: 8412000,
+ },
+ {
+ state: 'Florida',
+ pops: 20610000,
+ },
+ {
+ state: 'Maine',
+ pops: 1331000,
+ }]
+
+ var totalpopulation = population.reduce((acc, ele)=>{
+    
+    return acc + ele.pops;
+c
+ },0)
+
+ console.log(totalpopulation); //op->70133000. 
+
+ //********************************************************************************************************
+
+//  Creating objects 
+
+ var students = [];
+
+ function creatingstudentsData (){
+
+   
+
+    for (i=0;i<=5;i++){
+
+         var obj = {};
+         
+         obj["id"] = i; //id:0
+         obj["name"] = "std"+i+1 // name : std01
+        obj["dept"] ="cse"; // dept: "cse"
+        obj ["marks"] =  [10*i,20*i,30*i,40*1]; // marks:[0,0,0,40];
+        students.push(obj);
+    }
+
+    console.log(students);
+
+
+ }
+
+ creatingstudentsData();
+
+ console.log(students);
+
+//  ***********************
+
+
+ var object = {};
+
+ object["name"] = "deepak";
+ object["dept"] ="cse";
+ object["height"]="4.6";
+'12'
+ console.log(object);
+
+//  ***********************
+
+ var name = "gopi";
+ var college = "Peri";
+ var year = 2018;
+
+ console.log({name, college, year});
+
+
+// *********************************************************************************************************************
+
+// object Destructuring
+
+ function objectDestructuring (object) {
+
+    var {name,  age, address} = object;
+    var {area, doorNo} = address;
+
+    console.log(name, age, address, area, doorNo);
+
+ }
+
+ objectDestructuring({name:"Deepak venkatesan", age :18, address:{area:"perambur", doorNo:38}})
+
+
+ // *********************************************************************************************************************
